@@ -1,0 +1,200 @@
+@font-face {
+    font-family: 'Montserrat-Med';
+    font-style: normal;
+    font-weight: 500;
+    src: url(assets/fonts/Montserrat-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Montserrat-Bold';
+    font-style: normal;
+    font-weight: 700;
+    src: url(assets/fonts/Montserrat-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 700;
+    src: url(assets/fonts/Fraunces-VariableFont_SOFT\,WONK\,opsz\,wght.ttf) format('truetype');
+}
+
+:root{
+    /* colors */
+    --clr-green-light : hsl(158, 36%, 37%);
+    --clr-green-dark: hsl(158, 42%, 18%);
+    --clr-black: hsl(212, 21%, 14%);
+    --clr-grey: hsl(228, 12%, 48%);
+    --clr-cream: hsl(30, 38%, 92%);
+    --clr-white: hsl(0, 0%, 100%);
+    --clr-bg-card: var(--clr-white);
+    --clr-text-header: var(--clr-black);
+    --clr-text: var(--clr-grey);
+    --clr-btn-text: var(--clr-white);
+    --clr-btn-bg: var(--clr-green-light);
+
+
+    /* typography */
+    --ff-mon-med: 'Montserrat-Med', sans-serif;
+    --ff-mon-bold: 'Montserrat-Bold', sans-serif;
+    --ff-fraun: 'Fraunces';
+    /* --fs-h1: calc(2vw + 1.531rem); */
+    --fs-h1: 2rem;
+    --fs-p: 0.875rem;
+    --fs-p2: 0.813rem;
+    --fs-p3: 0.75rem;
+
+    /* spacing */
+    --padding-min: 1rem;
+    --padding-med: 1.25rem;
+    --padding-max: clamp(1.5rem,1.7rem,2rem);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body{
+    background-color: var(--clr-cream);
+    min-height: 100vh;
+    width: 100%;
+    padding: var(--padding-min);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card{
+    background-color: var(--clr-bg-card);
+    margin: auto;
+    color: var(--clr-text);
+    display: flex;
+    flex-direction: column;
+    border-radius: 0.625rem;
+    overflow: hidden;
+    max-width: 37.5rem;
+    box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.1);
+}
+
+.card picture{
+    height: 50%;
+}
+
+.card picture img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card_body{
+    padding: clamp(var(--padding-max),2rem,2rem);
+    gap: 1.313rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.body_up{
+    gap: var(--padding-min);
+    display: flex;
+    flex-direction: column;
+}
+
+.body_up h1{
+    font-family: var(--ff-fraun);
+    font-size: var(--fs-h1);
+    color: var(--clr-text-header);
+}
+
+.body_up h2{
+    font-family: var(--ff-mon-med);
+    font-size: var(--fs-p3);
+    letter-spacing: 0.3rem;
+}
+
+.body_up p{
+    font-family: var(--ff-mon-med);
+    font-size: var(--fs-p);
+    letter-spacing: 0.031rem;
+    line-height: 1.313rem;
+}
+
+.body_price{
+    gap: var(--padding-min);
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+}
+
+.body_price .price{
+    display: flex;
+    justify-content: start;
+    gap: var(--padding-min);
+    align-items: center;
+}
+
+.body_price .price h1{
+    font-family: var(--ff-fraun);
+    font-size: var(--fs-h1);
+    color: var(--clr-green-light);
+}
+
+.body_price .price p{
+    font-family: var(--ff-mon-med);
+    font-size: var(--fs-p2);
+    text-decoration: line-through;
+}
+
+
+.body_price button{
+    border-radius: 0.5rem;
+    background-color: var(--clr-btn-bg);
+    color: var(--clr-btn-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.875rem;
+    border: none;
+    font-family: var(--ff-mon-bold);
+    font-size: var(--fs-p);
+    padding: 0.938rem;
+    transition: color 0.3s ease;
+}
+
+.body_price button:hover{
+    background-color: var(--clr-green-dark);
+    cursor: pointer;
+}
+
+@media (min-width: 48rem)  {
+    .card{
+        flex-direction: row;
+        max-height: 28.12rem;
+    }
+
+    .card picture{
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .card picture img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        vertical-align: top;
+    }
+
+    .card_body{
+        width: 90%;
+        gap:1.25rem;
+        
+    }
+}
